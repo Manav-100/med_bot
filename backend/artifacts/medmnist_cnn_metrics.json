@@ -1,0 +1,126 @@
+{
+  "model_name": "MedicalCNN (pneumoniamnist)",
+  "architecture": "4-Block Custom PyTorch CNN (BatchNorm + AdaptiveAvgPool + Dropout)",
+  "dataset": {
+    "name": "MedMNIST v2 - pneumoniamnist",
+    "description": "The PneumoniaMNIST is based on a prior dataset of 5,856 pediatric chest X-Ray images. The task is binary-class classification of pneumonia against normal. We split the source training set with a ratio of 9:1 into training and validation set and use its source validation set as the test set. The source images are gray-scale, and their sizes are (384\u22122,916)\u00d7(127\u22122,713). We center-crop the images and resize them into 1\u00d728\u00d728.",
+    "image_size": 64,
+    "class_names": [
+      "normal",
+      "pneumonia"
+    ],
+    "train_samples": 4708,
+    "val_samples": 524,
+    "test_samples": 624
+  },
+  "test_metrics": {
+    "loss": 0.6965,
+    "accuracy": 0.867,
+    "precision_macro": 0.9025,
+    "recall_macro": 0.8261,
+    "f1_macro": 0.8459,
+    "roc_auc": 0.965,
+    "confusion_matrix": [
+      [
+        155,
+        79
+      ],
+      [
+        4,
+        386
+      ]
+    ]
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2487,
+      "train_accuracy": 0.8921,
+      "val_loss": 0.3053,
+      "val_accuracy": 0.9294,
+      "val_f1_macro": 0.9031,
+      "val_roc_auc": 0.9735
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1566,
+      "train_accuracy": 0.9339,
+      "val_loss": 0.3923,
+      "val_accuracy": 0.9179,
+      "val_f1_macro": 0.8806,
+      "val_roc_auc": 0.9856
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1516,
+      "train_accuracy": 0.9365,
+      "val_loss": 0.4303,
+      "val_accuracy": 0.9122,
+      "val_f1_macro": 0.8711,
+      "val_roc_auc": 0.9879
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1268,
+      "train_accuracy": 0.9518,
+      "val_loss": 0.9966,
+      "val_accuracy": 0.8073,
+      "val_f1_macro": 0.6437,
+      "val_roc_auc": 0.9922
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1199,
+      "train_accuracy": 0.9571,
+      "val_loss": 0.3215,
+      "val_accuracy": 0.8416,
+      "val_f1_macro": 0.8227,
+      "val_roc_auc": 0.995
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1003,
+      "train_accuracy": 0.9594,
+      "val_loss": 0.2567,
+      "val_accuracy": 0.8664,
+      "val_f1_macro": 0.8476,
+      "val_roc_auc": 0.9923
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0999,
+      "train_accuracy": 0.9639,
+      "val_loss": 0.1955,
+      "val_accuracy": 0.8969,
+      "val_f1_macro": 0.8794,
+      "val_roc_auc": 0.9956
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.087,
+      "train_accuracy": 0.9681,
+      "val_loss": 0.0778,
+      "val_accuracy": 0.9637,
+      "val_f1_macro": 0.9546,
+      "val_roc_auc": 0.9966
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0833,
+      "train_accuracy": 0.9669,
+      "val_loss": 0.0667,
+      "val_accuracy": 0.9733,
+      "val_f1_macro": 0.9656,
+      "val_roc_auc": 0.9966
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0757,
+      "train_accuracy": 0.9681,
+      "val_loss": 0.0655,
+      "val_accuracy": 0.9771,
+      "val_f1_macro": 0.9705,
+      "val_roc_auc": 0.9968
+    }
+  ]
+}

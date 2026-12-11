@@ -1,0 +1,450 @@
+{
+  "dataset": {
+    "name": "CDC BRFSS 2020 Personal Key Indicators",
+    "original_rows": 319795,
+    "used_rows": 80000,
+    "features": [
+      "bmi",
+      "smoking",
+      "alcohol_drinking",
+      "physical_health_days",
+      "mental_health_days",
+      "diff_walking",
+      "is_male",
+      "age_bracket",
+      "physical_activity",
+      "gen_health_score",
+      "sleep_hours"
+    ],
+    "diseases_predicted": [
+      "Heart Disease",
+      "Diabetes",
+      "Stroke",
+      "Asthma",
+      "Kidney Disease"
+    ]
+  },
+  "selection_criterion": "3-fold Stratified CV ROC-AUC",
+  "diseases": {
+    "heart_disease": {
+      "display_name": "Heart Disease",
+      "positive_rate": 0.0904,
+      "selected_model": "XGBoost",
+      "feature_importances": {
+        "age_bracket": 0.2928,
+        "diff_walking": 0.2409,
+        "gen_health_score": 0.1841,
+        "is_male": 0.093,
+        "smoking": 0.0577,
+        "physical_health_days": 0.0371,
+        "physical_activity": 0.023,
+        "mental_health_days": 0.0188,
+        "alcohol_drinking": 0.018,
+        "bmi": 0.0175,
+        "sleep_hours": 0.0173
+      },
+      "model_comparison": [
+        {
+          "model_name": "XGBoost",
+          "cv_roc_auc_mean": 0.8207,
+          "cv_roc_auc_std": 0.0009,
+          "test_accuracy": 0.7114,
+          "test_precision": 0.2073,
+          "test_recall": 0.7761,
+          "test_f1": 0.3272,
+          "test_roc_auc": 0.8155,
+          "confusion_matrix": {
+            "tn": 10259,
+            "fp": 4294,
+            "fn": 324,
+            "tp": 1123
+          }
+        },
+        {
+          "model_name": "Logistic Regression",
+          "cv_roc_auc_mean": 0.8202,
+          "cv_roc_auc_std": 0.0009,
+          "test_accuracy": 0.7192,
+          "test_precision": 0.2116,
+          "test_recall": 0.7719,
+          "test_f1": 0.3321,
+          "test_roc_auc": 0.8139,
+          "confusion_matrix": {
+            "tn": 10391,
+            "fp": 4162,
+            "fn": 330,
+            "tp": 1117
+          }
+        },
+        {
+          "model_name": "HistGradientBoosting",
+          "cv_roc_auc_mean": 0.8198,
+          "cv_roc_auc_std": 0.0009,
+          "test_accuracy": 0.7153,
+          "test_precision": 0.2097,
+          "test_recall": 0.7761,
+          "test_f1": 0.3302,
+          "test_roc_auc": 0.8153,
+          "confusion_matrix": {
+            "tn": 10322,
+            "fp": 4231,
+            "fn": 324,
+            "tp": 1123
+          }
+        },
+        {
+          "model_name": "Random Forest",
+          "cv_roc_auc_mean": 0.817,
+          "cv_roc_auc_std": 0.0009,
+          "test_accuracy": 0.7379,
+          "test_precision": 0.2183,
+          "test_recall": 0.7353,
+          "test_f1": 0.3367,
+          "test_roc_auc": 0.8127,
+          "confusion_matrix": {
+            "tn": 10743,
+            "fp": 3810,
+            "fn": 383,
+            "tp": 1064
+          }
+        }
+      ]
+    },
+    "diabetes": {
+      "display_name": "Diabetes",
+      "positive_rate": 0.1335,
+      "selected_model": "XGBoost",
+      "feature_importances": {
+        "gen_health_score": 0.3218,
+        "age_bracket": 0.2184,
+        "diff_walking": 0.1884,
+        "bmi": 0.076,
+        "alcohol_drinking": 0.0443,
+        "physical_activity": 0.0414,
+        "is_male": 0.0396,
+        "mental_health_days": 0.023,
+        "physical_health_days": 0.0189,
+        "sleep_hours": 0.0162,
+        "smoking": 0.0121
+      },
+      "model_comparison": [
+        {
+          "model_name": "XGBoost",
+          "cv_roc_auc_mean": 0.8047,
+          "cv_roc_auc_std": 0.0029,
+          "test_accuracy": 0.6856,
+          "test_precision": 0.27,
+          "test_recall": 0.7949,
+          "test_f1": 0.403,
+          "test_roc_auc": 0.808,
+          "confusion_matrix": {
+            "tn": 9272,
+            "fp": 4592,
+            "fn": 438,
+            "tp": 1698
+          }
+        },
+        {
+          "model_name": "HistGradientBoosting",
+          "cv_roc_auc_mean": 0.8035,
+          "cv_roc_auc_std": 0.0027,
+          "test_accuracy": 0.6859,
+          "test_precision": 0.2694,
+          "test_recall": 0.7903,
+          "test_f1": 0.4019,
+          "test_roc_auc": 0.8055,
+          "confusion_matrix": {
+            "tn": 9287,
+            "fp": 4577,
+            "fn": 448,
+            "tp": 1688
+          }
+        },
+        {
+          "model_name": "Random Forest",
+          "cv_roc_auc_mean": 0.8017,
+          "cv_roc_auc_std": 0.0023,
+          "test_accuracy": 0.7081,
+          "test_precision": 0.2813,
+          "test_recall": 0.7631,
+          "test_f1": 0.411,
+          "test_roc_auc": 0.8052,
+          "confusion_matrix": {
+            "tn": 9699,
+            "fp": 4165,
+            "fn": 506,
+            "tp": 1630
+          }
+        },
+        {
+          "model_name": "Logistic Regression",
+          "cv_roc_auc_mean": 0.7991,
+          "cv_roc_auc_std": 0.0012,
+          "test_accuracy": 0.7069,
+          "test_precision": 0.2793,
+          "test_recall": 0.7566,
+          "test_f1": 0.408,
+          "test_roc_auc": 0.8029,
+          "confusion_matrix": {
+            "tn": 9694,
+            "fp": 4170,
+            "fn": 520,
+            "tp": 1616
+          }
+        }
+      ]
+    },
+    "stroke": {
+      "display_name": "Stroke",
+      "positive_rate": 0.0394,
+      "selected_model": "Logistic Regression",
+      "feature_importances": {
+        "age_bracket": 0.416,
+        "gen_health_score": 0.2663,
+        "diff_walking": 0.1059,
+        "smoking": 0.064,
+        "physical_health_days": 0.0392,
+        "mental_health_days": 0.0378,
+        "sleep_hours": 0.0244,
+        "is_male": 0.0167,
+        "alcohol_drinking": 0.016,
+        "bmi": 0.0072,
+        "physical_activity": 0.0065
+      },
+      "model_comparison": [
+        {
+          "model_name": "Logistic Regression",
+          "cv_roc_auc_mean": 0.7985,
+          "cv_roc_auc_std": 0.0024,
+          "test_accuracy": 0.7133,
+          "test_precision": 0.0935,
+          "test_recall": 0.7222,
+          "test_f1": 0.1655,
+          "test_roc_auc": 0.7902,
+          "confusion_matrix": {
+            "tn": 10958,
+            "fp": 4412,
+            "fn": 175,
+            "tp": 455
+          }
+        },
+        {
+          "model_name": "XGBoost",
+          "cv_roc_auc_mean": 0.7928,
+          "cv_roc_auc_std": 0.0034,
+          "test_accuracy": 0.704,
+          "test_precision": 0.0925,
+          "test_recall": 0.7397,
+          "test_f1": 0.1644,
+          "test_roc_auc": 0.7952,
+          "confusion_matrix": {
+            "tn": 10798,
+            "fp": 4572,
+            "fn": 164,
+            "tp": 466
+          }
+        },
+        {
+          "model_name": "HistGradientBoosting",
+          "cv_roc_auc_mean": 0.7912,
+          "cv_roc_auc_std": 0.003,
+          "test_accuracy": 0.6959,
+          "test_precision": 0.0908,
+          "test_recall": 0.746,
+          "test_f1": 0.1619,
+          "test_roc_auc": 0.7908,
+          "confusion_matrix": {
+            "tn": 10664,
+            "fp": 4706,
+            "fn": 160,
+            "tp": 470
+          }
+        },
+        {
+          "model_name": "Random Forest",
+          "cv_roc_auc_mean": 0.7833,
+          "cv_roc_auc_std": 0.0057,
+          "test_accuracy": 0.77,
+          "test_precision": 0.1029,
+          "test_recall": 0.627,
+          "test_f1": 0.1767,
+          "test_roc_auc": 0.7858,
+          "confusion_matrix": {
+            "tn": 11925,
+            "fp": 3445,
+            "fn": 235,
+            "tp": 395
+          }
+        }
+      ]
+    },
+    "asthma": {
+      "display_name": "Asthma",
+      "positive_rate": 0.1408,
+      "selected_model": "XGBoost",
+      "feature_importances": {
+        "physical_health_days": 0.1982,
+        "diff_walking": 0.1589,
+        "gen_health_score": 0.1313,
+        "mental_health_days": 0.1263,
+        "is_male": 0.1078,
+        "age_bracket": 0.0926,
+        "bmi": 0.0533,
+        "physical_activity": 0.0428,
+        "sleep_hours": 0.0338,
+        "smoking": 0.0276,
+        "alcohol_drinking": 0.0274
+      },
+      "model_comparison": [
+        {
+          "model_name": "XGBoost",
+          "cv_roc_auc_mean": 0.6511,
+          "cv_roc_auc_std": 0.007,
+          "test_accuracy": 0.6501,
+          "test_precision": 0.2128,
+          "test_recall": 0.5499,
+          "test_f1": 0.3068,
+          "test_roc_auc": 0.6543,
+          "confusion_matrix": {
+            "tn": 9163,
+            "fp": 4584,
+            "fn": 1014,
+            "tp": 1239
+          }
+        },
+        {
+          "model_name": "Logistic Regression",
+          "cv_roc_auc_mean": 0.6487,
+          "cv_roc_auc_std": 0.007,
+          "test_accuracy": 0.6379,
+          "test_precision": 0.2086,
+          "test_recall": 0.5624,
+          "test_f1": 0.3043,
+          "test_roc_auc": 0.6472,
+          "confusion_matrix": {
+            "tn": 8940,
+            "fp": 4807,
+            "fn": 986,
+            "tp": 1267
+          }
+        },
+        {
+          "model_name": "Random Forest",
+          "cv_roc_auc_mean": 0.6482,
+          "cv_roc_auc_std": 0.0071,
+          "test_accuracy": 0.6984,
+          "test_precision": 0.23,
+          "test_recall": 0.4865,
+          "test_f1": 0.3123,
+          "test_roc_auc": 0.6513,
+          "confusion_matrix": {
+            "tn": 10078,
+            "fp": 3669,
+            "fn": 1157,
+            "tp": 1096
+          }
+        },
+        {
+          "model_name": "HistGradientBoosting",
+          "cv_roc_auc_mean": 0.6477,
+          "cv_roc_auc_std": 0.0075,
+          "test_accuracy": 0.6486,
+          "test_precision": 0.2125,
+          "test_recall": 0.5526,
+          "test_f1": 0.3069,
+          "test_roc_auc": 0.6528,
+          "confusion_matrix": {
+            "tn": 9132,
+            "fp": 4615,
+            "fn": 1008,
+            "tp": 1245
+          }
+        }
+      ]
+    },
+    "kidney_disease": {
+      "display_name": "Kidney Disease",
+      "positive_rate": 0.0384,
+      "selected_model": "Logistic Regression",
+      "feature_importances": {
+        "age_bracket": 0.3766,
+        "gen_health_score": 0.3538,
+        "alcohol_drinking": 0.0825,
+        "diff_walking": 0.0689,
+        "bmi": 0.0377,
+        "physical_health_days": 0.0337,
+        "mental_health_days": 0.0224,
+        "physical_activity": 0.0116,
+        "smoking": 0.0067,
+        "is_male": 0.0056,
+        "sleep_hours": 0.0005
+      },
+      "model_comparison": [
+        {
+          "model_name": "Logistic Regression",
+          "cv_roc_auc_mean": 0.7864,
+          "cv_roc_auc_std": 0.0016,
+          "test_accuracy": 0.7155,
+          "test_precision": 0.0913,
+          "test_recall": 0.7166,
+          "test_f1": 0.162,
+          "test_roc_auc": 0.7748,
+          "confusion_matrix": {
+            "tn": 11008,
+            "fp": 4378,
+            "fn": 174,
+            "tp": 440
+          }
+        },
+        {
+          "model_name": "XGBoost",
+          "cv_roc_auc_mean": 0.7795,
+          "cv_roc_auc_std": 0.0006,
+          "test_accuracy": 0.7149,
+          "test_precision": 0.09,
+          "test_recall": 0.7052,
+          "test_f1": 0.1596,
+          "test_roc_auc": 0.7722,
+          "confusion_matrix": {
+            "tn": 11006,
+            "fp": 4380,
+            "fn": 181,
+            "tp": 433
+          }
+        },
+        {
+          "model_name": "HistGradientBoosting",
+          "cv_roc_auc_mean": 0.7789,
+          "cv_roc_auc_std": 0.0015,
+          "test_accuracy": 0.7216,
+          "test_precision": 0.0913,
+          "test_recall": 0.6987,
+          "test_f1": 0.1615,
+          "test_roc_auc": 0.7718,
+          "confusion_matrix": {
+            "tn": 11117,
+            "fp": 4269,
+            "fn": 185,
+            "tp": 429
+          }
+        },
+        {
+          "model_name": "Random Forest",
+          "cv_roc_auc_mean": 0.772,
+          "cv_roc_auc_std": 0.0022,
+          "test_accuracy": 0.7844,
+          "test_precision": 0.1026,
+          "test_recall": 0.5961,
+          "test_f1": 0.1751,
+          "test_roc_auc": 0.7695,
+          "confusion_matrix": {
+            "tn": 12185,
+            "fp": 3201,
+            "fn": 248,
+            "tp": 366
+          }
+        }
+      ]
+    }
+  }
+}
